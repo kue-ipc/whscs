@@ -28,8 +28,8 @@
     dest: '{{ tls_info.chained_cert }}'
     mode: '0644'
   when:
-    - tls_info.chained_cert is not exists or tls_chained_cert_info.serial_number != tls_cert_info.serial_number
     - tls_cert_info.issuer.commonName != tls_cert_info.subject.commonName
+    - tls_info.chained_cert is not exists or tls_chained_cert_info.serial_number != tls_cert_info.serial_number
 
 - name: Copy cert as chained cert for self-signed cert
   delegate_to: localhost
@@ -39,5 +39,5 @@
     dest: '{{ tls_info.chained_cert }}'
     mode: '0644'
   when:
-    - tls_info.chained_cert is not exists or tls_chained_cert_info.serial_number != tls_cert_info.serial_number
     - tls_cert_info.issuer.commonName == tls_cert_info.subject.commonName
+    - tls_info.chained_cert is not exists or tls_chained_cert_info.serial_number != tls_cert_info.serial_number

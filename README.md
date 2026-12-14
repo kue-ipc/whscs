@@ -174,6 +174,17 @@ ACMEの自動更新は`bin/update_aacme_tls`を実行することで可能にな
 
 既存の証明書が残っている、失効処理がエラーになるので、注意が必要。
 
+### ACME更新
+
+更新が必要かどうかは`ansible-playbook check_acme_tls.yml -e user={{ユーザー名}}`で確認ができる。更新をする場合は下記のようにする。
+
+1. `ansible-playbook create_acme_tls.yml -e user={{ユーザー名}} -e force=yes`
+2. `ansible-playbook update_tls.yml -e user={{ユーザー名}}`
+
+`force`を指定しない場合、証明書があると更新されない仕組みになっているため、`force`をつけること。
+
+途中で失敗し、既存情報が残っているとエラーになる場合がある。`data/acme/tls`にあるデータを削除してから実施してみること。
+
 ## ファイルシステム
 
 glusterを使用した分散型ファイルシステムになっている。nfs-ganeshaでpNFSも提供している。
